@@ -1,0 +1,164 @@
+<Page
+    x:Class="Lively.UI.WinUI.Views.Pages.AIImageGeneratorView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Lively.UI.WinUI.Views.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+    </Page.Resources>
+
+    <StackPanel Spacing="20">
+        <!-- Header -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock
+                    Style="{StaticResource TitleTextBlockStyle}"
+                    Text="AI Wallpaper Generator" />
+                <TextBlock
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="Create beautiful wallpapers with AI by describing what you want" />
+            </StackPanel>
+            <Button
+                Grid.Column="1"
+                Command="{x:Bind ViewModel.SetAsWallpaperCommand}"
+                Content="Set as Wallpaper"
+                IsEnabled="{x:Bind ViewModel.CanSaveImage}"
+                Style="{StaticResource AccentButtonStyle}" />
+        </Grid>
+
+        <!-- Generation Parameters -->
+        <Border
+            CornerRadius="8"
+            Style="{StaticResource CardBorderStyle}">
+            <StackPanel Spacing="16">
+                <TextBlock
+                    Style="{StaticResource SubtitleTextBlockStyle}"
+                    Text="Generation Parameters" />
+
+                <!-- Prompt -->
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Text="Prompt" />
+                    <TextBox
+                        AcceptsReturn="True"
+                        MinLines="3"
+                        Text="{x:Bind ViewModel.Prompt, Mode=TwoWay}"
+                        Watermark="Describe what you want to generate..." />
+                </StackPanel>
+
+                <!-- Negative Prompt -->
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Text="Negative Prompt" />
+                    <TextBox
+                        AcceptsReturn="True"
+                        MinLines="2"
+                        Text="{x:Bind ViewModel.NegativePrompt, Mode=TwoWay}"
+                        Watermark="Describe what you don't want to generate..." />
+                </StackPanel>
+
+                <!-- Size -->
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Text="Size" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox
+                            Width="120"
+                            Header="Width"
+                            InputScope="Number"
+                            Text="{x:Bind ViewModel.Width, Mode=TwoWay}" />
+                        <TextBlock
+                            Margin="12 0"
+                            VerticalAlignment="Center"
+                            Text="x" />
+                        <TextBox
+                            Width="120"
+                            Header="Height"
+                            InputScope="Number"
+                            Text="{x:Bind ViewModel.Height, Mode=TwoWay}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Steps and CFG -->
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Width="120">
+                        <TextBlock
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="Steps" />
+                        <TextBox
+                            InputScope="Number"
+                            Text="{x:Bind ViewModel.Steps, Mode=TwoWay}" />
+                    </StackPanel>
+                    <StackPanel Width="120" Margin="24 0">
+                        <TextBlock
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="CFG Scale" />
+                        <TextBox
+                            InputScope="Number"
+                            Text="{x:Bind ViewModel.CfgScale, Mode=TwoWay}" />
+                    </StackPanel>
+                    <StackPanel Width="200">
+                        <TextBlock
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="Sampler" />
+                        <ComboBox
+                            ItemsSource="{x:Bind ViewModel.Samplers}"
+                            SelectedItem="{x:Bind ViewModel.Sampler, Mode=TwoWay}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Status and Progress -->
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Text="{x:Bind 'Status: ' + ViewModel.Status, Mode=OneWay}" />
+                    <ProgressBar
+                        IsIndeterminate="{x:Bind ViewModel.IsGenerating}"
+                        Value="{x:Bind ViewModel.Progress, Mode=OneWay}" />
+                </StackPanel>
+
+                <!-- Generate Button -->
+                <Button
+                    Command="{x:Bind ViewModel.GenerateImageCommand}"
+                    Content="Generate Image"
+                    IsEnabled="{x:Bind !ViewModel.IsGenerating}"
+                    Style="{StaticResource AccentButtonStyle}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Generated Image -->
+        <Border
+            x:Name="ImageContainer"
+            CornerRadius="8"
+            Style="{StaticResource CardBorderStyle}"
+            Visibility="{x:Bind ViewModel.CanSaveImage, Mode=OneWay}">
+            <StackPanel Spacing="16">
+                <TextBlock
+                    Style="{StaticResource SubtitleTextBlockStyle}"
+                    Text="Generated Image" />
+                <Grid>
+                    <Image
+                        Stretch="Uniform"
+                        Source="{x:Bind ViewModel.GeneratedImagePath, Mode=OneWay}" />
+                    <Button
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Command="{x:Bind ViewModel.SaveImageCommand}"
+                        Content="Save" />
+                </Grid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Page>
