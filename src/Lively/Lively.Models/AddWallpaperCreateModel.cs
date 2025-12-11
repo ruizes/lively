@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Lively.Models.Enums;
 
 namespace Lively.Models
@@ -26,5 +26,6 @@ namespace Lively.Models
         none,
         depthmap,
         //videotranscode,
+        ai,
     }
 }

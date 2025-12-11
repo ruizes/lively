@@ -1,10 +1,11 @@
-﻿using CommandLine;
+using CommandLine;
 using Lively.Common.Factories;
 using Lively.Common.Helpers;
 using Lively.Common.Helpers.Pinvoke;
 using Lively.Common.Services;
 using Lively.Gallery.Client;
 using Lively.Grpc.Client;
+using Lively.ML.AI;
 using Lively.ML.DepthEstimate;
 using Lively.Models.Enums;
 using Lively.UI.Shared.Factories;
@@ -155,6 +156,7 @@ namespace Lively.UI.WinUI
                 .AddSingleton<AppUpdateViewModel>()
                 .AddSingleton<ICacheService, DiskCacheService>((e) => new DiskCacheService(e.GetRequiredService<IHttpClientFactory>(), Path.Combine(Path.GetTempPath(), "Lively Wallpaper", "gallery")))
                 .AddSingleton<IDepthEstimate, MiDaS>()
+                .AddSingleton<IAIGenerateService, AIGenerateService>()
                 // Scoped
                 .AddScoped<IDialogNavigator, DialogNavigator>()
                 // Transient
@@ -173,6 +175,7 @@ namespace Lively.UI.WinUI
                 .AddTransient<RestoreWallpaperViewModel>()
                 .AddTransient<AddWallpaperCreateViewModel>()
                 .AddTransient<DepthEstimateWallpaperViewModel>()
+                .AddTransient<AIWallpaperGenerateViewModel>()
                 .AddTransient<SettingsGeneralViewModel>()
                 .AddTransient<SettingsPerformanceViewModel>()
                 .AddTransient<SettingsWallpaperViewModel>()
