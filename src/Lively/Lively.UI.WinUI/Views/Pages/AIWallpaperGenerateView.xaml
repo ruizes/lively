@@ -1,0 +1,69 @@
+<Page
+    x:Class="Lively.UI.WinUI.Views.Pages.AIWallpaperGenerateView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Lively.UI.WinUI.Views.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ext="using:Lively.UI.WinUI.Extensions"
+    xmlns:converters="using:Lively.UI.WinUI.Converters"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <converters:NullToBoolConverter x:Key="NullToBoolConverter" />
+    </Page.Resources>
+
+    <Grid
+        Padding="20"
+        Background="{ThemeResource SystemAltLowColor}">
+        <StackPanel Spacing="20">
+            <TextBlock
+                Style="{ThemeResource TitleTextBlockStyle}"
+                Text="{ext:LocalizedString AIWallpaperGenerate/Title}" />
+
+            <StackPanel Spacing="10">
+                <TextBlock Text="{ext:LocalizedString Prompt/Content}" />
+                <TextBox
+                    Height="100"
+                    AcceptsReturn="True"
+                    PlaceholderText="{ext:LocalizedString EnterPrompt/Content}"
+                    Text="{Binding Prompt, Mode=TwoWay}" />
+            </StackPanel>
+
+            <StackPanel Spacing="10">
+                <TextBlock Text="{ext:LocalizedString Resolution/Content}" />
+                <ComboBox
+                    SelectedItem="{Binding Resolution, Mode=TwoWay}"
+                    ItemsSource="{Binding Resolutions}" />
+            </StackPanel>
+
+            <StackPanel Spacing="10">
+                <TextBlock Text="{ext:LocalizedString Duration/Content}" />
+                <Slider
+                    Minimum="5"
+                    Maximum="30"
+                    Value="{Binding Duration, Mode=TwoWay}"
+                    StepFrequency="5" />
+                <TextBlock
+                    HorizontalAlignment="Right"
+                    Text="{Binding Duration, StringFormat='{}{0} seconds'}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button
+                    Command="{Binding GenerateWallpaperCommand}"
+                    Content="{ext:LocalizedString Generate/Content}"
+                    IsEnabled="{Binding !IsGenerating}"
+                    Style="{StaticResource AccentButtonStyle}" />
+                <Button
+                    Command="{Binding SetWallpaperCommand}"
+                    Content="{ext:LocalizedString SetAsWallpaper/Content}"
+                    IsEnabled="{Binding GeneratedWallpaperPath, Converter={StaticResource NullToBoolConverter}, Mode=OneWay}"
+                    Style="{StaticResource AccentButtonStyle}" />
+            </StackPanel>
+
+            <TextBlock
+                Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"
+                Text="{Binding Status}" />
+        </StackPanel>
+    </Grid>
+</Page>

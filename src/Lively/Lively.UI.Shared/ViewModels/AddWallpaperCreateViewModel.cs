@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.WinUI.Collections;
 using Lively.Common.Services;
 using Lively.Models;
@@ -39,6 +39,14 @@ namespace Lively.UI.Shared.ViewModels
                 CreateType = WallpaperCreateType.depthmap,
                 TypeSupported = WallpaperType.picture,
                 Icon = "ms-appx:///Assets/icons8-landscape-64.png"
+            });
+            WallpaperCategories.Add(new AddWallpaperCreateModel()
+            {
+                Title = i18n.GetString("TitleAIWallpaperItem/Content"),
+                Description = i18n.GetString("DescriptionAIWallpaperItem/Content"),
+                CreateType = WallpaperCreateType.ai,
+                TypeSupported = WallpaperType.video,
+                Icon = "ms-appx:///Assets/icons8-artificial-intelligence-100.png"
             });
             //WallpaperCategories.Add(new AddWallpaperCreateModel()
             //{

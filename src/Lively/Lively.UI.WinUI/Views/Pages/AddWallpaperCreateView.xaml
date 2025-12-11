@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="Lively.UI.WinUI.Views.Pages.AddWallpaperCreateView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -17,7 +17,8 @@
             Background="{ThemeResource SystemAltLowColor}"
             CornerRadius="5"
             ItemsSource="{Binding WallpaperCategoriesFiltered}"
-            SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+            SelectionChanged="ListView_SelectionChanged">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid MinHeight="50" MaxHeight="50">

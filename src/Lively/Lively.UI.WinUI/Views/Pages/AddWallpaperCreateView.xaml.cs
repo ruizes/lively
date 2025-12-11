@@ -1,4 +1,4 @@
-﻿using Lively.UI.Shared.ViewModels;
+using Lively.UI.Shared.ViewModels;
 using Microsoft.UI.Xaml.Controls;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -15,6 +15,16 @@ namespace Lively.UI.WinUI.Views.Pages
         {
             this.InitializeComponent();
             this.DataContext = vm;
+        }
+
+        private void ListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedItem = (AddWallpaperCreateModel)e.AddedItems[0];
+            if (selectedItem.CreateType == WallpaperCreateType.ai)
+            {
+                // 导航到AI壁纸生成页面
+                ((Frame)Parent).Navigate(typeof(AIWallpaperGenerateView));
+            }
         }
     }
 }
